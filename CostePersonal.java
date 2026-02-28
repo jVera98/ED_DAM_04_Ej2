@@ -1,18 +1,20 @@
 public class CostePersonal {
-    static float costeDelPersonal(Trabajador[] trabajadores) {
+   static float costeDelPersonal(Trabajador[] trabajadores) {
 		float costeFinal = 0;
+        final int precio_horas_extra=20;
 		Trabajador trabajador;
-		for (int i = 0; i < trabajadores.length; i++) {
-			trabajador = trabajadores[i];
-			if (trabajador.getTipoTrabajador() == Trabajador.DIRECTOR|| trabajador.getTipoTrabajador() == Trabajador.SUBDIRECTOR) {
-					costeFinal += trabajador.getNomina();
-			}
-			else
-			{
-				costeFinal += trabajador.getNomina() + (trabajador.getHorasExtras() * 20);
-			}
+		for (Trabajador trabajador : trabajadores) {
+			costeFinal +=trabajador.getNomina();
+			if(noEsJefe(trabajador)) {
+            costeFinal+=trabajador.getHorasExtra() * precio_horas_extra;
+            }
 		}
 		return costeFinal;
 	}
+
+    private static boolean noEsJefe  (Trabajador t) {
+        return t.getTipoTrabajador() != Trabajador.DIRECTOR && 
+        t.getTipoTrabajador () !=Trabajador.SUBDIRECTOR;
+    }
     
 }
